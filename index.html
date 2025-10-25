@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>体積クイズゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- BGMファイルの読み込み（自動再生＆ループ） -->
+<audio id="bgm" src="雪空.mp3" loop></audio>
+
+<!-- BGMオン/オフ切り替えボタン -->
+<button onclick="toggleBGM()" id="bgm-toggle">♪ BGM ON</button>
+  <!-- 背景画像を全体に表示するためのラッパー -->
+
+  <div class="background">
+    <h1>図形の体積クイズ</h1>
+    <p id="question">問題を読み込み中...</p>
+
+    <!-- 回答入力欄と答えるボタン -->
+    <input type="number" id="answer" placeholder="体積を入力" />
+    <button onclick="checkAnswer()">答える</button>
+
+    <!-- 選択肢ボタン（円柱などのとき） -->
+    <div id="choice-buttons" style="display: none;">
+      <button onclick="selectChoice(this)">選択肢A</button>
+      <button onclick="selectChoice(this)">選択肢B</button>
+      <button onclick="selectChoice(this)">選択肢C</button>
+    </div>
+
+    <p id="feedback"></p>
+    <canvas id="canvas" width="600" height="400"></canvas>
+  </div>
+  
+<!-- ヒントボタン -->
+<button onclick="showHint()" id="hint-button">💡 ヒントを見る</button>
+
+<!-- ヒントのポップアップ（最初は非表示） -->
+<div id="hint-popup" class="popup">
+  <div class="popup-content">
+    <span class="close" onclick="closeHint()">&times;</span>
+    <h3>💡 ヒント（体積の公式）</h3>
+    <ul>
+      <li><strong>立方体：</strong> 1辺 × 1辺 × 1辺</li>
+      <li><strong>直方体：</strong> たて × よこ × 高さ</li>
+      <li><strong>円柱：</strong> 半径 × 半径 × π × 高さ</li>
+    </ul>
+    <p>たとえば、半径2cm・高さ3cmの円柱なら<br> → 2 × 2 × π × 3 = <strong>12π cm³</strong></p>
+  </div>
+</div>
+
+  <!-- JavaScriptファイルの読み込み -->
+  <script src="script.js"></script>
+  
+</body>
+</html>
